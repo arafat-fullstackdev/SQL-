@@ -23,5 +23,56 @@
 -- 		find results where the price is less than $50,000
 -- */
 
-SELECT brand, model, condition, price FROM cars
-   where price < 50000;
+-- SELECT brand, model, condition, price FROM cars
+--    where price < 50000;
+/*
+	Filter out cars from 1965
+		Select the brand, model, year and price
+*/
+
+SELECT brand, model, year, price FROM cars 
+    WHERE year != 1965;
+
+/*
+	Find cars which are not yellow
+		Select the brand, model, price and color
+*/
+
+SELECT brand, model, price, color FROM cars
+     WHERE color != 'yellow';
+
+/*
+	Filter out cars from 1965
+		Select the brand, model, year and price
+*/
+
+SELECT brand, model, year, price FROM cars
+    WHERE year != 1965;
+/*
+  Find cars which are not yellow
+  */
+	SELECT brand, model,color, year, price FROM cars
+    WHERE color != 'yellow';
+	
+/*
+	Select the brand, model, color and year
+		find any car where the color includes 'green'
+*/
+SELECT brand,color, model,year FROM car
+   WHERE color LIKE  '%green%';
+
+/*
+	Select the brand, model, color and year for cars
+		where the model is 'DB' followed by any other single character
+*/
+SELECT brand,color,model,year FROM car
+   WHERE model LIKE 'DB_';
+
+/*
+	Select the brand, model, color and year from cars
+		exclude any green car
+		show models which are 'DB' followed by any other single character
+*/
+SELECT brand,model,color,year from car
+    WHERE color NOT LIKE '%green%';
+	AND model LIKE 'DB_';
