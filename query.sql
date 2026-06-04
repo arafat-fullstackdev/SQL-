@@ -94,3 +94,25 @@ SELECT brand,model,condition,color,year ,price from car
       WHERE price BETWEEN 20000 AND 60000
 	      AND condition BETWEEN 1 AND 3
 		  AND color LIKE '%red';
+
+/*
+	Find the brand, model, condition and price of cars
+		where the price is less than $250,000
+		or the brand is Porsche
+*/
+
+SELECT brand,model,condition,color,year FROM car
+      WHERE (price< 250000
+	  OR brand = 'Porsche')
+	  AND condition>3;
+	
+/*
+	Search for brand, model, color, year and price of cars
+		where the color is a shade of red
+		or the year is between 1960 and 1969
+*/
+
+SELECT brand,model,color,price, year,sold FROM car
+      WHERE color LIKE '%red%'
+	  OR year BETWEEN 1960 AND 1969
+	  AND sold IS FALSE;
